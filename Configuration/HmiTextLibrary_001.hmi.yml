@@ -1,0 +1,24 @@
+#Version: 2.0
+
+TextLibraries:
+  HmiScreenItemsTextLibrary:
+    Type: Text
+    Languages:
+    - en-US
+    DefaultLanguage: en-US
+    Entries:
+      TxtRandom1:
+        Text:
+        - Random1
+      TxtRandom2:
+        Text:
+        - Random2
+      TxtRandom3:
+        Text:
+        - Random3
+      TextEntry_1:
+        Text:
+        - 'Value of x: '
+      TextEntry_2:
+        Text:
+        - 'Value of y: '

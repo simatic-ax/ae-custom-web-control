@@ -1,0 +1,141 @@
+{
+	"mver": "1.2.0",
+  "$schema": "./CWC_manifest_Schema.json",
+	"control": {
+		"identity": {
+			"name": "ChartJScwc",
+			"version": "1.0",
+			"displayname": "Chart JS CWC",
+			"icon": "./assets/siemens.ico",
+			"type": "guid://4638D8F9-4C99-472C-81B5-F50EE2DB502F",
+			"start": "./control/index.html"
+		},
+		"metadata": {
+			"author": "Igor Beloschapkin",
+			"keywords": [
+				"Template",
+				"DummyKeyword"
+			]
+		},
+		"contracts": {
+			"api": {
+				"methods": {
+        	"Update": {
+						"parameters": {},
+						"description": "Update the chart manually"
+					}
+        },
+				"events": {},
+				"properties": {
+          "Animations": {
+              "type": "boolean",
+              "default": true
+            },
+          "xValueAmount": {
+            "type": "number",
+            "default": 10
+          },
+          "Scales": {
+            "$ref": "#/control/types/Scales"
+          },
+          "maxHeight": {
+            "type": "number",
+            "default": 0
+          },
+          "legend": {
+            "type": "boolean",
+            "default": false
+          },
+          "Lines": {
+            "$ref": "#/control/types/Lines"
+          }
+        }
+			}
+		},
+		"types": {
+      "Color": {
+				"$id": "http://tia.siemens.com/wincc-unified/types/s/color",
+				"type": "number"
+			},
+      "pointStyle": {
+        "type": "string",
+        "enum": [
+          "circle",
+          "cross",
+          "crossRot",
+          "dash",
+          "line",
+          "rect",
+          "rectRounded",
+          "rectRot",
+          "star",
+          "triangle"
+        ],
+        "default": "circle"
+			},
+      "Lines": {
+				"type": "array",
+        "items": {
+					"$ref": "#/control/types/Line"
+				}
+			},
+      "Line": {
+				"type": "object",
+        "properties": {
+          "Label": {
+            "type": "string",
+            "default": "Line"
+          },
+          "Bordercolor": {
+						"$ref": "#/control/types/Color",
+						"default": 4281381677
+          },
+          "Backgroundcolor": {
+						"$ref": "#/control/types/Color",
+						"default": 4281381677
+          },
+          "Borderwidth": {
+            "type": "number",
+            "default": 1
+          },
+          "Pointstyle": {
+            "$ref": "#/control/types/pointStyle"
+          },
+          "Radius": {
+            "type": "number",
+            "default": 0
+          },
+          "Data": {
+            "type": "string",
+            "default": "[]"
+          }
+				}
+			},
+      "Scales": {
+				"type": "object",
+        "properties": {
+					"Activate": {
+            "type": "boolean",
+            "default": false
+          },
+          "xMin": {
+            "type": "number",
+            "default": 0
+          },
+          "xMax": {
+            "type": "number",
+            "default": 100
+          },
+          "yMin": {
+            "type": "number",
+            "default": 0
+          },
+          "yMax": {
+            "type": "number",
+            "default": 100
+          }
+				}
+			}
+    }
+	}
+}

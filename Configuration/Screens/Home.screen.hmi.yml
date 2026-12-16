@@ -1,0 +1,168 @@
+#Version: 2.0
+
+Screens:
+  Home:
+    Width: 1280
+    Height: 1024
+    Layers:
+      Layer_1:
+        Items:
+          ButtonRandom1:
+            ObjectType: Button
+            Height: 40
+            Width: 160
+            Text: HmiScreenItemsTextLibrary.TxtRandom1
+            Left: 35
+            Top: 265
+            Content:
+              ContentMode: Text
+              HorizontalTextAlignment: Center
+            EventHandlers:
+              OnClick:
+                ObjectType: ScriptEventHandler
+                Type: Script
+                Event: Up
+                Script: MyScripts.Button_1_OnUp
+          ButtonRandom2:
+            ObjectType: Button
+            Height: 40
+            Width: 160
+            Text: HmiScreenItemsTextLibrary.TxtRandom2
+            Left: 35
+            Top: 330
+            Content:
+              ContentMode: Text
+              HorizontalTextAlignment: Center
+            EventHandlers:
+              OnClick:
+                ObjectType: ScriptEventHandler
+                Type: Script
+                Event: Up
+                Script: MyScripts.Button_2_OnUp
+          ButtonRandom3:
+            ObjectType: Button
+            Height: 40
+            Width: 160
+            Text: HmiScreenItemsTextLibrary.TxtRandom3
+            Left: 35
+            Top: 393
+            Content:
+              ContentMode: Text
+              HorizontalTextAlignment: Center
+            EventHandlers:
+              OnClick:
+                ObjectType: ScriptEventHandler
+                Type: Script
+                Event: Up
+                Script: MyScripts.Button_3_OnUp
+          IOField_xEntry:
+            ObjectType: IOField
+            Height: 40
+            Width: 160
+            Left: 35
+            Top: 83
+            InputBehavior:
+              InputOnActivate: true 
+            Dynamics:
+              TagDynamic_1:
+                ObjectType: TagDynamic
+                Property: .#ProcessValue
+                Direction: biDirectional
+                Indirect: False
+                Tag: x
+          IOField_yEntry:
+            ObjectType: IOField
+            Height: 40
+            Width: 160
+            Left: 35
+            Top: 177
+            InputBehavior:
+              InputOnActivate: True
+            Dynamics:
+              TagDynamic_1:
+                ObjectType: TagDynamic
+                Property: .#ProcessValue
+                Direction: biDirectional
+                Indirect: False
+                Tag: y
+          CustomWebControlContainer_1:
+            ObjectType: CustomWebControlContainer
+            Height: 885
+            Width: 960
+            Left: 225
+            Top: 36
+            WindowFlags: ShowCaption | ShowBorder | CanSize | CanMove | CanMaximize | CanClose
+            ContainedType: ChartJScwc
+            .Properties.Lines:
+              ObjectType: CustomArrayProperty
+              Length: 3
+              .0.Backgroundcolor: 
+                Value: 0xFF22B14C
+              .0.Bordercolor: 
+                Value: 0xFF22B14C
+              .0.Borderwidth: 
+                Value: 1
+              .0.Data:
+                Value: [0,1,2,3,4,5,6,7,8,9]
+              .0.Label:
+                Value: line
+              .0.Pointstyle:
+                Value: circle
+              .1.Backgroundcolor: 
+                Value: 0xFFFF0000
+              .1.Bordercolor: 
+                Value: 0xFFFF0000
+              .1.Borderwidth: 
+                Value: 1
+              .1.Data:
+                Value: [0,1,2,3,4,5,6,7,8,9]
+              .1.Label:
+                Value: line
+              .1.Pointstyle:
+                Value: circle
+              .2.Backgroundcolor: 
+                Value: 0xFF0000FF
+              .2.Bordercolor: 
+                Value: 0xFF0000FF
+              .2.Borderwidth: 
+                Value: 1
+              .2.Data:
+                Value: [0,1,2,3,4,5,6,7,8,9]
+              .2.Label:
+                Value: line
+              .2.Pointstyle:
+                Value: circle
+            .Properties.maxHeight:
+              Value: 780
+            Dynamics:
+              TagDynamic_1:
+                ObjectType: TagDynamic
+                Property: .Properties.xValueAmount#Value
+                Direction: biDirectional
+                Indirect: False
+                Tag: x
+              Dynamics_2:
+                ObjectType: TagDynamic
+                Tag: x 
+                Direction: biDirectional
+                Property: .Properties.Scales.xMax#Value
+              Dynamics_3:
+                ObjectType: TagDynamic
+                Tag: y
+                Direction: biDirectional
+                Property: .Properties.Scales.yMax#Value
+          Text_1:
+            ObjectType: Text
+            Height: 40
+            Width: 160
+            Text: HmiScreenItemsTextLibrary.TextEntry_1
+            Left: 34
+            Top: 27
+          Text_2:
+            ObjectType: Text
+            Height: 40
+            Width: 160
+            Text: HmiScreenItemsTextLibrary.TextEntry_2
+            Left: 34
+            Top: 131
+          
